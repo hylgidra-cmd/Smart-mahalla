@@ -1,0 +1,38 @@
+@import './variable';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: $bg-main;
+    color: $text-main;
+    font-family: sans-serif;
+    overflow-x: auto;
+    /* Yon tomonga ekranga sig'masa skroll chiqadi */
+    overflow-y: auto;
+    /* Tepadan pastga bemalol skroll qilish uchun */
+}
+
+/* Skrollbarni chiroyli qilish */
+.custom-scrollbar {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.5);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: $cyan;
+    }
+}

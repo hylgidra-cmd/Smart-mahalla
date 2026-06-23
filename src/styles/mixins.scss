@@ -1,0 +1,13 @@
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin neon-shadow($color) {
+  box-shadow: 0 0 15px rgba($color, 0.4);
+}
+
+@mixin text-neon($color) {
+  text-shadow: 0 0 8px rgba($color, 0.8);
+}

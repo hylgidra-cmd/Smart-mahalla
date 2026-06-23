@@ -1,0 +1,624 @@
+@import '../../styles/variable';
+@import '../../styles/mixins';
+
+.dashboard-layout {
+  min-height: 100vh; /* height o'rniga min-height yozamiz, qancha kerak bo'lsa shuncha cho'ziladi */
+  width: 100vw;
+  background: radial-gradient(ellipse at center, $bg-card, #020617, #000000);
+  color: $text-main;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  /* overflow: hidden; <-- SHU QATORNI O'CHIRIB TASHLANG */
+  font-family: sans-serif;
+  min-width: 1200px;
+}
+
+/* ... QOLGAN KODLAR O'ZGARISHSIZ QOLADI ... */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    /* Header va Asosiy qism orasidagi katta ochiqlik */
+    height: 3rem;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    background: #0ea5e9;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    color: #000;
+    font-weight: 900;
+    font-size: 1.25rem;
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-wrapper h1 {
+    font-size: 1.125rem;
+    font-weight: 900;
+    color: #38bdf8;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.title-wrapper span {
+    color: #64748b;
+    font-family: monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    margin-top: 0.25rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.live-status {
+    background: #050b14;
+    border: 1px solid #1e293b;
+    padding: 0.375rem 1rem;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.live-status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulse 2s infinite;
+}
+
+.live-status span {
+    color: #10b981;
+    font-family: monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+}
+
+.logout-btn {
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    color: #f43f5e;
+    border-color: rgba(244, 63, 94, 0.5);
+    background: rgba(244, 63, 94, 0.1);
+}
+
+.main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+    /* PANELLAR ORASIDAGI ASOSIY KATTA BO'SHLIQ (GAP) */
+    min-height: 0;
+    padding-bottom: 0.5rem;
+}
+
+.col-3 {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    /* Kichik panellar orasidagi bo'shliq */
+}
+
+.col-6 {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    /* O'rta panellar orasidagi bo'shliq */
+}
+
+.cyber-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 11, 20, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid #1e293b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    /* Header uchun kengroq padding */
+    border-bottom: 1px solid #1e293b;
+    background: rgba(10, 25, 47, 0.5);
+    flex-shrink: 0;
+}
+
+.panel-header .icon {
+    color: #38bdf8;
+    font-size: 1rem;
+}
+
+.panel-header h2 {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    margin: 0;
+}
+
+.panel-content {
+    flex: 1;
+    padding: 1rem;
+    /* KONTENT UCHUN KENG PADDING (BO'G'ILIB QOLMASLIGI UCHUN) */
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Balandliklarni ekran proporsiyasiga moslash */
+.h-22 {
+    height: 22%;
+}
+
+.h-38 {
+    height: 35%;
+}
+
+/* Biros kichraytirildi havo kirishi uchun */
+.h-40 {
+    height: 43%;
+}
+
+.h-55 {
+    flex: 1;
+}
+
+/* Xarita bor qism qolgan hamma joyni egallaydi */
+.h-45 {
+    height: 38%;
+    flex-shrink: 0;
+}
+
+.h-43 {
+    height: 43%;
+}
+
+.h-35 {
+    height: 35%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+    row-gap: 0.75rem;
+    height: 100%;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.stat-item .label {
+    color: #94a3b8;
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-item .value {
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-family: monospace;
+    line-height: 1;
+}
+
+.stat-item .unit {
+    font-size: 0.55rem;
+    color: #64748b;
+    margin-left: 0.1rem;
+}
+
+.c-blue {
+    color: #38bdf8;
+}
+
+.c-green {
+    color: #10b981;
+}
+
+.c-blue-dark {
+    color: #3b82f6;
+}
+
+.c-red {
+    color: #f43f5e;
+}
+
+.c-yellow {
+    color: #fbbf24;
+}
+
+.c-cyan {
+    color: #00e5ff;
+}
+
+.c-purple {
+    color: #8b5cf6;
+}
+
+.chart-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.pie-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.map-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #050b14;
+    border: 1px solid #1e293b;
+    padding: 0.5rem 0.75rem;
+    /* Kengroq padding */
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+
+.map-nav .nav-title {
+    color: #94a3b8;
+    font-size: 0.625rem;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    padding: 0.375rem 1rem;
+    border-radius: 0.25rem;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-cyan {
+    background: rgba(15, 23, 42, 1);
+    color: #38bdf8;
+    border: 1px solid rgba(14, 165, 233, 0.5);
+}
+
+.btn-cyan:hover,
+.btn-cyan.active {
+    background: rgba(14, 165, 233, 0.2);
+    color: #fff;
+    box-shadow: 0 0 10px #0ea5e9;
+}
+
+.btn-green {
+    background: rgba(15, 23, 42, 1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.btn-green:hover,
+.btn-green.active {
+    background: rgba(16, 185, 129, 0.2);
+    color: #fff;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.map-wrapper {
+    border: 1px solid #1e293b;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    flex: 1;
+    /* O'rtadagi bo'shliqni to'liq oladi va xarita yo'qolmaydi */
+    display: flex;
+    flex-direction: column;
+}
+
+.draw-status {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 11, 20, 0.9);
+    border: 1px solid #fbbf24;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(4px);
+    z-index: 999;
+}
+
+.draw-status .ping {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.draw-status span {
+    color: #fbbf24;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.table-wrapper {
+    flex: 1;
+    width: calc(100% + 2rem);
+    height: calc(100% + 2rem);
+    position: relative;
+    margin: -1rem;
+    /* Paddingni kompensatsiya qilish jadval to'liq yopishishi uchun */
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    /* Ma'lumotlar orasidagi havo */
+    height: 100%;
+    justify-content: center;
+}
+
+.info-item {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 0.75rem 1rem;
+    /* Kengroq padding */
+    border-radius: 0.375rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+}
+
+.info-item.border-yellow {
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.info-item.border-green {
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.info-item.border-cyan {
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.info-item .line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.info-item .line.bg-yellow {
+    background: #f59e0b;
+}
+
+.info-item .line.bg-green {
+    background: #10b981;
+}
+
+.info-item .line.bg-cyan {
+    background: #38bdf8;
+}
+
+.info-item .icon {
+    font-size: 1.25rem;
+}
+
+.info-item .icon.c-yellow {
+    color: #f59e0b;
+}
+
+.info-item .icon.c-green {
+    color: #10b981;
+}
+
+.info-item .icon.c-cyan {
+    color: #38bdf8;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.info-details .title {
+    color: #cbd5e1;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.info-details .desc {
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.ai-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.ai-desc {
+    color: #94a3b8;
+    font-size: 0.55rem;
+    line-height: 1.5;
+    font-family: monospace;
+    margin: 0;
+}
+
+.ai-action {
+    background: #0f172a;
+    border: 1px solid rgba(99, 102, 241, 0.5);
+    padding: 1rem;
+    /* Kengroq padding */
+    border-radius: 0.375rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.ai-action .icon {
+    color: #6366f1;
+    font-size: 1.5rem;
+    text-shadow: 0 0 5px #6366f1;
+}
+
+.ai-btn {
+    width: 100%;
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+    border: 1px solid #6366f1;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.ai-btn:hover {
+    background: #6366f1;
+    color: #fff;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.flex-between:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.stat-row-label {
+    color: #94a3b8;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.stat-row-value {
+    color: #fff;
+    font-family: monospace;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.stat-row-unit {
+    font-size: 0.55rem;
+    color: #64748b;
+    margin-left: 0.25rem;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes ping {
+
+    75%,
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
